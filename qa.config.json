@@ -109,6 +109,10 @@
     "soort": "geen",
     "reden": "Geen eigen server of database; alleen HTML en CSV in de repo (GitHub Pages)."
   },
+  "lessen": {
+    "_uitleg": "Lessen komen in qa/LESSEN.md (tabel met kolom Borging). Elke les telt pas met een draaiende test.",
+    "testVanaf": 1
+  },
   "regels": [
     {
       "paden": [
