@@ -2,6 +2,9 @@
 # figures.csv, retracted.csv en sources.html bij figures.json/sources.csv horen.
 name: register-check
 on: [push, pull_request]
+# Alleen lezen: de check schrijft niets terug.
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
