@@ -365,7 +365,7 @@ footer{background:var(--ink);padding:28px 48px;display:flex;justify-content:spac
             <option value="mental">Global mental health AI triage</option>
           </select>
           <div class="ai-divider">Or describe your own goal</div>
-          <input class="ai-inp" id="customGoal" placeholder="e.g. AI for earthquake-resistant housing design...">
+          <input class="ai-inp" id="customGoal" maxlength="300" placeholder="e.g. AI for earthquake-resistant housing design...">
           <button class="ai-btn" onclick="runCustom()">Analyse with AI →</button>
           <div class="ai-loading" id="aiLoading">Analysing... ◈</div>
           <div class="ai-res" id="aiRes"></div>
@@ -502,13 +502,17 @@ function runCalc(){
 async function runCustom(){
   const goal=document.getElementById('customGoal').value.trim();
   if(!goal){alert('Please describe a humanitarian goal first.');return;}
+  // Never scripts, HTML or formulas (rule Hans 23-12-2026); plain text only, at most 300 characters
+  if(goal.length>300||/<\/?[a-z!?]|(java|vb)script\s*:|^[=@]|^[+-][A-Za-z(]/i.test(goal)){alert('Please use plain text only (no code), at most 300 characters.');return;}
   document.getElementById('aiLoading').style.display='block';
   document.getElementById('aiRes').style.display='none';
   try{
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:'You are an analyst for the Peace Dividend Project. For a humanitarian AI goal, provide: (1) Specific AI investment needed, citing comparable programmes, (2) Which military AI programme that cost is equivalent to, (3) The human impact achievable, (4) A one-sentence verdict on the opportunity cost. Be concise, specific, and use real figures. Short paragraphs, no headers.',messages:[{role:'user',content:`Humanitarian AI goal: "${goal}"\n\nProvide investment estimate, military comparison, human impact, and verdict.`}]})});
     const d=await r.json();
     const t=d.content?.[0]?.text||'Analysis unavailable.';
-    document.getElementById('aiRes').innerHTML='<strong>AI Analysis:</strong><br><br>'+t.replace(/\n\n/g,'<br><br>');
+    // Answer as text, never as HTML: the text comes from outside this site
+    const res=document.getElementById('aiRes');res.innerHTML='<strong>AI Analysis:</strong><br><br>';
+    t.split(/\n\n/).forEach((alinea,i)=>{if(i)res.append(document.createElement('br'),document.createElement('br'));res.append(document.createTextNode(alinea));});
     document.getElementById('aiRes').style.display='block';
   }catch(e){document.getElementById('aiRes').innerHTML='Analysis temporarily unavailable. Please try again shortly.';document.getElementById('aiRes').style.display='block';}
   document.getElementById('aiLoading').style.display='none';

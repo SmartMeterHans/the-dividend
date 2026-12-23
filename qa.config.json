@@ -57,6 +57,10 @@
         {
           "naam": "Achterkant (geen eigen server of database)",
           "cmd": "node \"{qa}/backend.js\""
+        },
+        {
+          "naam": "Invoertest (wat elk veld mag; hier geen server)",
+          "cmd": "node \"{qa}/invoertest.js\""
         }
       ],
       "skills": [
@@ -108,6 +112,9 @@
   "backend": {
     "soort": "geen",
     "reden": "Geen eigen server of database; alleen HTML en CSV in de repo (GitHub Pages)."
+  },
+  "invoer": {
+    "geen": "Openbare statische site zonder server of database: niets wat een bezoeker invult, wordt bewaard. Het enige invoerveld (customGoal in ai-crossroads.html) is begrensd tot 300 tekens platte tekst en het antwoord wordt als tekst getoond, nooit als HTML (23-12-2026)."
   },
   "lessen": {
     "_uitleg": "Lessen komen in qa/LESSEN.md (tabel met kolom Borging). Elke les telt pas met een draaiende test.",
