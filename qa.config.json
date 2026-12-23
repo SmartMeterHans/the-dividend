@@ -49,6 +49,14 @@
         {
           "naam": "Beveiliging (geheimen, verboden bestanden, sleutel, externe scripts, workflows)",
           "cmd": "node \"{qa}/beveiliging.js\""
+        },
+        {
+          "naam": "Rechtentest per rol (geen rollen: alleen de reden)",
+          "cmd": "node \"{qa}/rechten.js\""
+        },
+        {
+          "naam": "Achterkant (geen eigen server of database)",
+          "cmd": "node \"{qa}/backend.js\""
         }
       ],
       "skills": [
@@ -93,6 +101,17 @@
     "bewusteKeuzes": [
       "Openbare repo: data/sources.csv en data/figures.csv zijn openbare bronnen en cijfers, geen persoonsgegevens."
     ]
+  },
+  "rechten": {
+    "geen": "Openbare statische site op GitHub Pages: geen inlog, geen rollen, niemand kan iets wijzigen via de site."
+  },
+  "backend": {
+    "soort": "geen",
+    "reden": "Geen eigen server of database; alleen HTML en CSV in de repo (GitHub Pages)."
+  },
+  "lessen": {
+    "_uitleg": "Lessen komen in qa/LESSEN.md (tabel met kolom Borging). Elke les telt pas met een draaiende test.",
+    "testVanaf": 1
   },
   "regels": [
     {
